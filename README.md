@@ -1,149 +1,115 @@
-<div align="center">
-    <img src="textures/base/pack/logo.png" width="32%">
-    <h1>Luanti (formerly Minetest)</h1>
-    <img src="https://github.com/luanti-org/luanti/workflows/build/badge.svg" alt="Build Status">
-    <a href="https://hosted.weblate.org/engage/minetest/?utm_source=widget"><img src="https://hosted.weblate.org/widgets/minetest/-/svg-badge.svg" alt="Translation status"></a>
-    <a href="https://www.gnu.org/licenses/old-licenses/lgpl-2.1.en.html"><img src="https://img.shields.io/badge/license-LGPLv2.1%2B-blue.svg" alt="License"></a>
-</div>
-<br>
+# Luanti Server Administration Repository
 
-Luanti is a free open-source voxel game engine with easy modding and game creation.
+This repository contains the complete Luanti (Minetest) server setup with Docker configuration, administrative tools, and documentation.
 
-Copyright (C) 2010-2025 Perttu Ahola <celeron55@gmail.com>
-and contributors (see source file comments and the version control log)
+## 🎯 Quick Start
 
-Table of Contents
-------------------
+```bash
+# Build the Docker image
+docker build -t luanti-server:latest .
 
-1. [Further Documentation](#further-documentation)
-2. [Default Controls](#default-controls)
-3. [Paths](#paths)
-4. [Configuration File](#configuration-file)
-5. [Command-line Options](#command-line-options)
-6. [Compiling](#compiling)
-7. [Docker](#docker)
-8. [Version Scheme](#version-scheme)
+# Start the server
+./admin-scripts/start-server.sh
 
+# Create a backup
+./admin-scripts/backup.sh
+```
 
-Further documentation
-----------------------
-- Website: https://www.luanti.org/
-- Luanti Documentation: https://docs.luanti.org/
-- Forum: https://forum.luanti.org/
-- GitHub: https://github.com/luanti-org/luanti/
-- [Developer documentation](doc/developing/)
-- [doc/](doc/) directory of source distribution
+## 📁 Repository Structure
 
-Default controls
-----------------
-All controls are re-bindable using settings.
-Some can be changed in the key config dialog in the settings tab.
+```
+luanti/
+├── Dockerfile              # Docker image configuration
+├── games/                  # Game modules (minetest_game included)
+├── docs/                   # Administrative documentation
+│   ├── LUANTI_SERVER_ADMIN_GUIDE.md
+│   └── LUANTI_MIGRATION_PLAN.md
+├── admin-scripts/          # Management scripts
+│   ├── start-server.sh     # Server startup script
+│   └── backup.sh           # Backup automation script
+├── src/                    # Luanti source code
+├── builtin/                # Core game functionality
+└── README.md               # This file
+```
 
-| Button                        | Action                                                         |
-|-------------------------------|----------------------------------------------------------------|
-| Move mouse                    | Look around                                                    |
-| W, A, S, D                    | Move                                                           |
-| Space                         | Jump/move up                                                   |
-| Shift                         | Sneak/move down                                                |
-| Q                             | Drop itemstack                                                 |
-| Shift + Q                     | Drop single item                                               |
-| Left mouse button             | Dig/punch/use                                                  |
-| Right mouse button            | Place/use                                                      |
-| Shift + right mouse button    | Build (without using)                                          |
-| I                             | Inventory menu                                                 |
-| Mouse wheel                   | Select item                                                    |
-| 0-9                           | Select item                                                    |
-| Z                             | Zoom (needs zoom privilege)                                    |
-| T                             | Chat                                                           |
-| /                             | Command                                                        |
-| Esc                           | Pause menu/abort/exit (pauses only singleplayer game)          |
-| Shift + Esc                   | Exit directly to main menu from anywhere, bypassing pause menu |
-| +                             | Increase view range                                            |
-| -                             | Decrease view range                                            |
-| K                             | Enable/disable fly mode (needs fly privilege)                  |
-| J                             | Enable/disable fast mode (needs fast privilege)                |
-| H                             | Enable/disable noclip mode (needs noclip privilege)            |
-| E                             | Aux1 (Move fast in fast mode. Games may add special features)  |
-| C                             | Cycle through camera modes                                     |
-| V                             | Cycle through minimap modes                                    |
-| Shift + V                     | Change minimap orientation                                     |
-| F1                            | Hide/show HUD                                                  |
-| F2                            | Hide/show chat                                                 |
-| F3                            | Disable/enable fog                                             |
-| F4                            | Disable/enable camera update (Mapblocks are not updated anymore when disabled, disabled in release builds)  |
-| F5                            | Cycle through debug information screens                        |
-| F6                            | Cycle through profiler info screens                            |
-| F10                           | Show/hide console                                              |
-| F12                           | Take screenshot                                                |
+## 🚀 Server Features
 
-Paths
------
-Locations:
+- **Luanti 5.14.0-dev**: Latest development version with modern APIs
+- **Docker Containerized**: Easy deployment and management
+- **Official PlayerAnim Mod**: Professional animation system
+- **Complete Game Support**: minetest_game included
+- **Automatic Backups**: Scripted backup system
+- **User Data Preserved**: All accounts and world data migrated
 
-* `bin`   - Compiled binaries
-* `share` - Distributed read-only data
-* `user`  - User-created modifiable data
+## 🔧 Administration
 
-Where each location is on each platform:
+### Current Configuration
+- **Port**: 30000 (UDP/TCP)
+- **World**: `/var/games/minetest-server/.minetest/worlds/world`
+- **Config**: `/etc/minetest/minetest.conf`
+- **Container**: `luanti-server`
 
-* Windows .zip / RUN_IN_PLACE source:
-    * `bin`   = `bin`
-    * `share` = `.`
-    * `user`  = `.`
-* Windows installed:
-    * `bin`   = `C:\Program Files\Minetest\bin (Depends on the install location)`
-    * `share` = `C:\Program Files\Minetest (Depends on the install location)`
-    * `user`  = `%APPDATA%\Minetest` or `%MINETEST_USER_PATH%`
-* Linux installed:
-    * `bin`   = `/usr/bin`
-    * `share` = `/usr/share/minetest`
-    * `user`  = `~/.minetest` or `$MINETEST_USER_PATH`
-* macOS:
-    * `bin`   = `Contents/MacOS`
-    * `share` = `Contents/Resources`
-    * `user`  = `Contents/User` or `~/Library/Application Support/minetest` or `$MINETEST_USER_PATH`
+### Users
+- Chelsea ✅
+- Dev ✅
+- Toby ✅
+- ToddLLM ✅
 
-Worlds can be found as separate folders in: `user/worlds/`
+### Key Management Commands
 
-Configuration file
-------------------
-- Default location:
-    `user/minetest.conf`
-- This file is created by closing Luanti for the first time.
-- A specific file can be specified on the command line:
-    `--config <path-to-file>`
-- A run-in-place build will look for the configuration file in
-    `location_of_exe/../minetest.conf` and also `location_of_exe/../../minetest.conf`
+```bash
+# Server Management
+docker ps                           # Check server status
+docker logs luanti-server           # View server logs
+docker stop luanti-server           # Stop server
+docker start luanti-server          # Start existing container
 
-Command-line options
---------------------
-- Use `--help`
+# Backup & Maintenance
+./admin-scripts/backup.sh           # Create full backup
+ls /backup/luanti/                   # List available backups
 
-Compiling
----------
+# Docker Management
+docker build -t luanti-server:latest . # Rebuild image
+docker system prune                 # Clean unused containers/images
+```
 
-- [Compiling - common information](doc/compiling/README.md)
-- [Compiling on GNU/Linux](doc/compiling/linux.md)
-- [Compiling on Windows](doc/compiling/windows.md)
-- [Compiling on MacOS](doc/compiling/macos.md)
+## 📚 Documentation
 
-Docker
-------
+- **[Admin Guide](docs/LUANTI_SERVER_ADMIN_GUIDE.md)**: Complete server administration
+- **[Migration Plan](docs/LUANTI_MIGRATION_PLAN.md)**: Upgrade procedures and rollback
 
-- [Developing minetestserver with Docker](doc/developing/docker.md)
-- [Running a server with Docker](doc/docker_server.md)
+## 🛠️ Recent Upgrades
 
-Version scheme
---------------
-We use `major.minor.patch` since 5.0.0-dev. Prior to that we used `0.major.minor`.
+### ✅ Completed (Sep 2025)
+- Upgraded from legacy Minetest to Luanti 5.14.0-dev
+- Fixed bone animation API compatibility issues
+- Replaced custom animation mod with official playeranim
+- Added minetest_game support to Docker image
+- Migrated all user accounts and world data
+- Created comprehensive backup system
 
-- Major is incremented when the release contains breaking changes, all other
-numbers are set to 0.
-- Minor is incremented when the release contains new non-breaking features,
-patch is set to 0.
-- Patch is incremented when the release only contains bugfixes and very
-minor/trivial features considered necessary.
+### Key Fixes
+- **Bone Animation Bug**: ✅ Fixed foot/knee positioning with modern APIs
+- **Game Support**: ✅ Added minetest_game to resolve "Game not found" errors
+- **Network Connectivity**: ✅ Fixed UDP port mapping for client connections
+- **Mod Dependencies**: ✅ Resolved petz/kitz dependency conflicts
 
-Since 5.0.0-dev and 0.4.17-dev, the dev notation refers to the next release,
-i.e.: 5.0.0-dev is the development version leading to 5.0.0.
-Prior to that we used `previous_version-dev`.
+## 🔒 Security Notes
+
+- Server configured for LAN gaming (`server_announce = false`)
+- Admin privileges configured for user 'admin'
+- Regular backups recommended before major changes
+- Container runs as non-root user (minetest:minetest)
+
+## 📝 Support
+
+For issues or questions:
+1. Check server logs: `docker logs luanti-server`
+2. Review admin documentation in `docs/`
+3. Verify container status: `docker ps`
+
+---
+
+**Server Status**: ✅ Running and operational
+**Last Updated**: September 2025
+**Version**: Luanti 5.14.0-dev
